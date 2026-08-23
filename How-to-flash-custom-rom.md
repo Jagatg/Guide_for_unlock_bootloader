@@ -1,159 +1,172 @@
-LineageOS Installation Guide for Redmi A1 (ice)
+# LineageOS Installation Guide for Redmi A1 (ice)
 
-Introduction
+## Introduction
 
 This guide explains how to install LineageOS on the Redmi A1 (codename:
-ice).
+`ice`).
 
-Make sure your bootloader is unlocked before starting. Follow all steps
-carefully.
+> Follow every step carefully. Make sure your bootloader is unlocked
+> before starting.
 
-Requirements
+------------------------------------------------------------------------
 
--   Redmi A1 (ice)
+## Requirements
+
+-   Redmi A1 (`ice`)
 -   Unlocked bootloader
 -   PC with ADB and Fastboot installed
 -   USB cable
 -   LineageOS ROM ZIP file
 -   TWRP recovery image
 
-Downloads
+------------------------------------------------------------------------
+
+## Downloads
 
 Download the required files from the Telegram post:
 
 -   LineageOS ROM ZIP
 -   TWRP recovery image
 
-Example files:
+Example:
 
-recovery.img lineage--ice-.zip
+``` text
+recovery.img
+lineage-*-ice-*.zip
+```
 
 ------------------------------------------------------------------------
 
-Installation Steps
+# Installation Steps
 
-1. Boot Into Fastboot Mode
+## 1. Boot Into Fastboot Mode
 
 Connect your device to your PC.
 
 Run:
 
+``` bash
 adb reboot bootloader
+```
 
-or manually enter fastboot mode.
+You can also manually boot into fastboot mode.
 
 ------------------------------------------------------------------------
 
-2. Check Fastboot Connection
+## 2. Verify Fastboot Connection
 
-Run:
+Check if your device is detected:
 
+``` bash
 fastboot devices
-
-Make sure your device is detected.
+```
 
 ------------------------------------------------------------------------
 
-3. Flash TWRP Recovery
+## 3. Flash TWRP Recovery
 
-Place recovery.img in your platform-tools folder.
+Place the recovery image in your platform-tools folder.
 
 Flash recovery:
 
+``` bash
 fastboot flash boot recovery.img
+```
 
-After flashing is complete, reboot directly into recovery:
+After flashing is completed, reboot directly into recovery:
 
+``` bash
 fastboot reboot recovery
+```
 
 ------------------------------------------------------------------------
 
-4. Format Data
+## 4. Format Data
 
 Inside TWRP:
 
-1.  Go to Wipe
-2.  Select Format Data
+1.  Open **Wipe**
+2.  Select **Format Data**
 3.  Type:
 
+``` text
 yes
+```
 
 4.  Confirm the format.
 
-This will erase your internal storage and remove encryption.
-
 ------------------------------------------------------------------------
 
-5. Install LineageOS ROM
+## 5. Install LineageOS ROM
 
 In TWRP:
 
 Go to:
 
-Advanced > ADB Sideload
+    Advanced → ADB Sideload
 
-Start sideload mode.
+Start the sideload process.
 
 On your PC run:
 
-adb devices
+``` bash
+adb sideload lineage*ice*.zip
+```
 
-Confirm that the device is detected in sideload mode.
+Wait until the installation completes.
 
-Flash the ROM:
-
-adb sideload lineageice.zip
-
-Wait until installation completes.
-
-Do not disconnect the USB cable while flashing.
+Do not disconnect the USB cable during installation.
 
 ------------------------------------------------------------------------
 
-6. Reboot System
+## 6. Reboot System
 
 After installation finishes:
 
-TWRP > Reboot > System
+Go to:
+
+    Reboot → System
 
 The first boot may take several minutes.
 
 ------------------------------------------------------------------------
 
-Troubleshooting
+## Troubleshooting
 
-Bootloop
+### Device Not Detected in ADB Sideload
 
-If the device is stuck on boot animation:
+Run:
 
--   Wait for the first boot to complete.
--   If it still fails, boot into recovery.
--   Format data again.
--   Reinstall the ROM.
-
-ADB Sideload Not Working
-
-Restart ADB:
-
-adb kill-server adb start-server adb devices
+``` bash
+adb kill-server
+adb start-server
+adb devices
+```
 
 Make sure TWRP is in ADB Sideload mode.
 
-Fastboot Not Detecting Device
+### Fastboot Not Detecting Device
 
 Try:
 
--   Different USB cable
--   Different USB port
--   Latest platform-tools
--   Proper USB drivers
+-   Install latest platform-tools
+-   Use another USB cable
+-   Use another USB port
+
+### Bootloop After Installation
+
+Try:
+
+1.  Boot into TWRP
+2.  Format Data again
+3.  Reinstall the ROM
+4.  Reboot System
 
 ------------------------------------------------------------------------
 
-Credits
+## Credits
 
 Thanks to all developers and maintainers who contributed to LineageOS
-support for Redmi A1 (ice).
+support for Redmi A1 (`ice`).
 
-Enjoy LineageOS on Redmi A1 (ice)!
-
+# Enjoy LineageOS on Redmi A1! 🎉
